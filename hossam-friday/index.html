@@ -463,6 +463,21 @@ html.gating #fq,html.gating #fqs{display:none}
 .ep:has(.qep)>*{flex-shrink:0}
 .ep:has(.qep) .eplist{flex:0 0 auto}
 .ep .qep.epb{margin-bottom:84px}
+
+.mpath{flex:1;min-height:0;overflow:auto;padding:4px 4px 90px;position:relative;display:flex;flex-direction:column;gap:0}
+.mph{font-weight:800;font-size:1.05rem;margin:6px 6px 8px;color:var(--tk,#0F4A3A)}
+.mrow{display:flex;align-items:center;gap:12px;text-align:start;background:none;border:0;padding:8px 6px;position:relative;font:inherit;color:inherit;cursor:pointer}
+.mrow .mn{flex:0 0 34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:800;background:#fff;border:2px solid var(--line,#d8d2bd);z-index:1}
+.mrow::before{content:"";position:absolute;inset-inline-start:23px;top:0;bottom:0;width:2px;background:var(--line,#d8d2bd)}
+.mrow:first-of-type::before{top:50%}.mrow:last-child::before{bottom:50%}
+.mrow .mt{display:flex;flex-direction:column;line-height:1.4;font-size:.95rem}.mrow small{opacity:.7;font-size:.75rem}
+.mpast{opacity:.55}.mpast .mn{background:var(--tk,#167A5B);color:#fff;border-color:transparent}
+.mnow{background:linear-gradient(#fff,#FBF8EA);border-radius:14px;border:1.5px solid var(--tk,#167A5B);padding:12px 10px;margin:6px 0;box-shadow:0 8px 16px -12px rgba(15,74,58,.5)}
+.mnow .mn{background:var(--tk,#167A5B);color:#fff;border-color:transparent;width:40px;height:40px;flex-basis:40px}.mnow .mt{font-weight:800;font-size:1.02rem}
+.mfut{opacity:.8}.mfar{opacity:.45}
+.mdone .mn{background:var(--tk,#167A5B);color:#fff;border-color:transparent}.mdone .mt{font-size:.85rem;opacity:.8}
+.mpast{display:none}.mpath.all .mpast{display:flex}.mpath.all .mdone{display:none}
+
 </style></head>
 <script>try{if(sessionStorage.getItem("sp"))document.documentElement.classList.add("nosplash");sessionStorage.setItem("sp","1")}catch(e){}</script><body><!-- ANGLOMANIA © 2026 -->
 <div id="app" data-tab="home">
@@ -608,9 +623,13 @@ function rHome(){const p=$('#p-home');const keep=$('.sheet',p);if(keep)keep.remo
  '<div class="hb"><button class="btn big" data-act="go" data-n="'+hn+'"'+(res?' data-res="1"':'')+'>'+(res?'تابع من «'+D.PH[res.i]+'»':'ابدأ الحلقة')+'</button><div class="t2">'+['en','mo'].map(t=>'<button data-act="htr" data-n="'+hn+'" data-t="'+t+'" aria-pressed="'+(t===tr)+'">'+TN[t]+'</button>').join('')+'</div></div></section>';
  if(editStart)h+='<div class="dedit"><input type="date" id="sdate" value="'+M.start+'" aria-label="تاريخ أول جمعة"><button class="btn" data-act="ssave">حفظ</button><button class="btn ghost" data-act="scancel">إلغاء</button></div>';
  else h+='<div class="dline"><span><b>'+dn+'</b> من 12</span><span><b>'+streak()+'</b> جمعات متتالية</span><span><b>'+minutes()+'</b> دقيقة</span><button data-act="schg">تاريخ البداية</button></div>';
- h+='<div class="wgrid">';
- for(let i=1;i<=12;i++){const t=trk(i);h+='<button class="gt'+(t==='mo'?' tm':'')+(i===n?' now':'')+(hasNote(i)?' hasnote':'')+'" data-st="'+stOf(i)+'" data-act="wk" data-n="'+i+'"><span class="gr"><b class="gn">'+i+'</b><span class="gd">'+dshort(i)+'</span></span><span class="gtt">'+W(i)[t].s+'</span><span class="gs"></span></button>'}
- p.innerHTML=h+'</div></div>';p._n=n;tickCd();
+ h+='<div class="mpath"><div class="mph">مسارك</div>';
+ const cur=n||12;
+ if(dn>0&&cur>1){h+='<button class="mrow mdone" data-act="mpall"><span class="mn">✓</span><span class="mt">أنجزتَ '+dn+' من 12 — اضغط لعرض ما مضى</span></button>'}
+ for(let i=1;i<=12;i++){const t=trk(i),st=stOf(i),isNow=i===cur,past=i<cur,fut=i>cur;
+  h+='<button class="mrow'+(isNow?' mnow':'')+(past?' mpast':'')+(fut?' mfut':'')+(fut&&i>cur+2?' mfar':'')+'" data-act="wk" data-n="'+i+'" data-st="'+st+'"><span class="mn">'+(st>=2?'✓':i)+'</span><span class="mt">'+(isNow?'<small>الآن · '+dshort(i)+'</small>':'<small>'+dshort(i)+'</small>')+W(i)[t].s+'</span></button>'}
+ h+='</div>';
+ p.innerHTML=h+'</div>';p._n=n;tickCd();
  if(wk)rSheet()}
 function tickCd(){const n=nextW(),hl=$('#hl'),cd=$('#cd');if(!hl)return;
  if(!n){hl.textContent='اكتمل الموسم';cd.textContent='12 حلقة';return}
@@ -836,7 +855,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-act],.ah,.
  switch(a){
  case'undo':{const f=undoFn;undoFn=null;$('#toast').classList.remove('on');if(f)f();break}
  case'wk':wk=n;ui('wk',n);rSheet();break;
- case'sclose':wk=0;ui('wk',0);$('.sheet',$('#p-home')).remove();rHome();break;
+ case'mpall':$('.mpath').classList.add('all');break;case'sclose':wk=0;ui('wk',0);$('.sheet',$('#p-home')).remove();rHome();break;
  case'htr':M.tr[n]=t.dataset.t;save();rHome();break;
  case'str':M.tr[wk]=t.dataset.t;save();rSheet();break;
  case'etr':M.tr[epN]=t.dataset.t;save();rEp();break;
