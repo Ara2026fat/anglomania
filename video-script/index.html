@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0B4932">
+<title>سيناريو فيديو أنجلومانيا مصر</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--g:#0E5E3E;--gd:#0B4932;--gold:#C8A23A;--gold-d:#9E7E22;--gold-l:#F6EBC8;--ivory:#FEFDF5;--cream:#FBF7EA;--ink:#17302A;--mut:#52665F;--line:#E8E3CB;--ok:#0E7A4F;--ed:#9E7E22;--no:#B3261E;--card:#fff}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--ivory);color:var(--ink);font:16px/1.75 Cairo,"Segoe UI",Tahoma,Arial,sans-serif;padding-bottom:max(110px,env(safe-area-inset-bottom))}
+.wrap{max-width:760px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-right)) 0 max(16px,env(safe-area-inset-left))}
+header.top{background:var(--gd);color:#fff;border-bottom:5px solid var(--gold);padding:max(14px,env(safe-area-inset-top)) 0 18px}
+.brand{display:flex;gap:12px;align-items:center}
+.brand img{width:54px;height:54px;border-radius:50%;background:#fff;border:2px solid var(--gold);object-fit:contain;padding:5px}
+.brand h1{margin:0;font-size:1.25rem;font-weight:800;line-height:1.3}
+.brand p{margin:0;font-size:.85rem;opacity:.85}
+.intro{background:var(--cream);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:18px 0}
+.intro ol{margin:6px 0 0;padding-inline-start:20px}
+.intro li{margin:2px 0}
+.who{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:14px 0}
+.who label{font-weight:800}
+.who input{flex:1;min-width:180px;font:inherit;padding:10px 12px;border:2px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)}
+.stats{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 16px}
+.chip{border-radius:999px;padding:3px 12px;font-size:.85rem;font-weight:600;border:1px solid var(--line);background:#fff}
+.chip.ok{color:var(--ok);border-color:#BCDCCD;background:#E6F2EC}
+.chip.ed{color:var(--ed);border-color:#E6D49A;background:var(--gold-l)}
+.chip.no{color:var(--no);border-color:#F0B8B3;background:#FDF0EE}
+section.scene{background:var(--card);border:1px solid var(--line);border-radius:18px;margin:16px 0;overflow:hidden;border-inline-start:6px solid var(--line)}
+section.scene[data-s=ok]{border-inline-start-color:var(--ok)}
+section.scene[data-s=ed]{border-inline-start-color:var(--gold)}
+section.scene[data-s=no]{border-inline-start-color:var(--no)}
+.sh{display:flex;justify-content:space-between;gap:10px;align-items:baseline;background:var(--cream);padding:10px 16px;border-bottom:1px solid var(--line)}
+.sh b{font-size:1.05rem;color:var(--gd)}
+.sh span{font-size:.85rem;color:var(--mut);direction:ltr;white-space:nowrap}
+.sb{padding:14px 16px}
+.k{font-size:.82rem;font-weight:800;color:var(--gold-d);margin:12px 0 2px}
+.k:first-child{margin-top:0}
+.v{margin:0}
+textarea{width:100%;font:inherit;padding:10px 12px;border:2px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);resize:vertical;min-height:62px}
+textarea:focus,input:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 4px rgba(200,162,58,.2)}
+textarea.changed{border-color:var(--gold);background:#FFFCEF}
+.meter{font-size:.82rem;color:var(--mut);margin-top:2px}
+.meter.over{color:var(--no);font-weight:600}
+.dec{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0 8px}
+.dec button{font:inherit;font-weight:800;padding:10px 4px;border-radius:12px;border:2px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}
+.dec button[aria-pressed=true].ok{background:var(--ok);border-color:var(--ok);color:#fff}
+.dec button[aria-pressed=true].ed{background:var(--gold);border-color:var(--gold-d);color:#fff}
+.dec button[aria-pressed=true].no{background:var(--no);border-color:var(--no);color:#fff}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.rec{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px;padding-top:12px;border-top:1px dashed var(--line)}
+.rec button{font:inherit;font-weight:600;padding:8px 14px;border-radius:999px;border:2px solid var(--g);background:#fff;color:var(--g);cursor:pointer}
+.rec button.live{background:var(--no);border-color:var(--no);color:#fff}
+.rec audio{flex:1 1 100%;max-width:100%;height:40px}
+.rec small{color:var(--mut)}
+.bar{position:fixed;inset:auto 0 0 0;background:#fff;border-top:1px solid var(--line);padding:10px max(16px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));box-shadow:0 -6px 20px rgba(11,73,50,.08)}
+.bar .in{max-width:760px;margin:0 auto;display:flex;gap:10px;align-items:center}
+.bar button{flex:1;font:inherit;font-weight:800;color:#fff;background:var(--g);border:0;border-bottom:4px solid var(--gd);border-radius:14px;padding:12px;cursor:pointer}
+.bar .note{font-size:.8rem;color:var(--mut);flex:1.2;line-height:1.4}
+.msg{margin:10px 0;padding:10px 14px;border-radius:12px;font-size:.92rem}
+.msg.err{background:#FDF0EE;color:var(--no);border:1px solid #F0B8B3}
+.msg.ok{background:#E6F2EC;color:var(--gd);border:1px solid #BCDCCD}
+footer{text-align:center;color:var(--mut);font-size:.8rem;margin:28px 0 6px;letter-spacing:.04em}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:no-preference){section.scene{transition:border-color .2s}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap brand">
+  <img src="/logo-t.png" alt="Anglomania">
+  <div><h1>سيناريو فيديو «أنجلومانيا مصر للمعلم»</h1><p>مراجعة قبل التصوير · المدة المقترحة نحو 1:48 دقيقة</p></div>
+</div></header>
+
+<main class="wrap">
+  <div class="intro">
+    <b>كيف تستخدم هذه الصفحة؟</b>
+    <ol>
+      <li>اكتب اسمك، ثم اقرأ كل مشهد.</li>
+      <li>اختر <b>موافق</b> أو <b>أعدّل</b> أو <b>أرفض</b>. وعند التعديل غيّر النص مباشرة داخل الخانة.</li>
+      <li>أضف تعليقًا إن أردت.</li>
+      <li>للأستاذ حسام: سجّل صوتك لكل مشهد بالزر «سجّل صوتي» (اختياري، ويمكن إعادته).</li>
+      <li>في الأسفل اضغط <b>تنزيل الملف المضغوط</b>، ثم أرسله إلى الأستاذ عرفات.</li>
+    </ol>
+  </div>
+
+  <div class="who"><label for="who">اسمك</label><input id="who" type="text" maxlength="40" placeholder="مثال: حسام"></div>
+  <div class="stats" aria-live="polite"><span class="chip ok" id="c-ok">موافق: 0</span><span class="chip ed" id="c-ed">تعديل: 0</span><span class="chip no" id="c-no">مرفوض: 0</span><span class="chip" id="c-rec">تسجيلات: 0</span></div>
+
+  <div id="scenes"></div>
+
+  <h2 style="font-size:1.05rem;margin:22px 0 6px">ملاحظة عامة على الفيديو كله</h2>
+  <textarea id="gen" placeholder="أي فكرة أو تحفظ عام: النبرة، الموسيقى، المدة، ما ينقص..."></textarea>
+  <p style="font-size:.88rem;color:var(--mut)">حفظ تلقائي في هذا الجهاز. لا يُرسَل شيء إلى أي مكان حتى تضغط التنزيل وترسل الملف بنفسك.</p>
+  <div id="msg" class="msg" hidden></div>
+  <footer>ANGLOMANIA © 2026</footer>
+</main>
+
+<div class="bar"><div class="in">
+  <div class="note">الملف يتضمن قراراتك وتعديلاتك وتعليقاتك وتسجيلاتك الصوتية.</div>
+  <button id="dl" type="button">تنزيل الملف المضغوط</button>
+</div></div>
+
+<script>
+const SCENES=[
+{t:'0:00–0:10',d:10,name:'المقدمة',screen:'الشعار ثم واجهة الموقع الأولى «ملفات إنجليزي جاهزة لفصلك».',move:'الشعار يتحول إلى جوال يعرض الواجهة.',text:'منصة معلم المنهج المصري',voice:'تحتاج ملفات إنجليزي جاهزة لفصلك؟ هذه أنجلومانيا مصر، منصة مصممة لمعلمي المنهج المصري.'},
+{t:'0:10–0:26',d:16,name:'اختيار الصف والمسار',screen:'«ملفات المنهج المصري»: اختيار الصف ثم «حكومي» أو «بلس»، فتظهر الملفات.',move:'تكبير على أزرار الصف والمسار، ومؤشر يضغط.',text:'١ · اختر صفك ومسارك',voice:'اختر صفك، من أولى ابتدائي حتى أولى ثانوي، ثم مسارك، حكومي أو بلس، فتظهر ملفات المنهج.'},
+{t:'0:26–0:44',d:18,name:'ملفات أنجلومانيا والمراجعات',screen:'«ملفات أنجلومانيا» (جرامر، برجراف، تراجم) ثم «المراجعات النهائية» (حكومي، بلس، أزهر).',move:'تمرير بين القسمين وتأشير على فلتر النوع.',text:'٢ · ملفات من تصميمنا + مراجعات نهائية',voice:'ولدينا ملفات من تصميم أنجلومانيا في الجرامر والبراجراف والتراجم، ومراجعات نهائية لكل صف، لحكومي وبلس وأزهر.'},
+{t:'0:44–1:00',d:16,name:'طلب ملف بواتساب',screen:'نموذج «اطلب ملف»: اختيار الصف والنوع، فتظهر «الرسالة اللي هتتبعت» جاهزة، ثم زر «ابعت على واتساب».',move:'الرسالة تُكتب أمام العين حرفًا حرفًا، والمؤشر يقف عند الزر دون ضغط.',text:'٣ · اطلب بضغطة واحدة',voice:'وجدت ما تريد؟ املأ نموذج الطلب، فتُكتب رسالتك جاهزة، وبضغطة واحدة تصل إلى واتساب.'},
+{t:'1:00–1:18',d:18,name:'اسأل مستر حسام والحصص',screen:'«اسأل مستر حسام»: سؤال إنجليزي ثم تظهر الإجابة في الصفحة، ثم قسم «الحصص المباشرة».',move:'تكبير على الإجابة وهي تظهر.',text:'٤ · اسأل مستر حسام',voice:'وإن كان عندك سؤال، اكتبه للأستاذ حسام، وتصلك الإجابة في الصفحة نفسها، وتجد مواعيد الحصص المباشرة.'},
+{t:'1:18–1:36',d:18,name:'التسجيل وغرفة المعلم',screen:'نافذة «سجّل بياناتك» مع التعرف على الدولة، ثم شاشة أنجلومانيا توك والمسار.',move:'الانتقال بين الشاشتين بخط ذهبي.',text:'٥ · سجّل مرة واحدة · ولك غرفتك',voice:'سجّل بياناتك مرة واحدة فقط، وكل معلم له غرفته الخاصة في أنجلومانيا توك لمتابعة عمله.'},
+{t:'1:36–1:48',d:12,name:'الخاتمة',screen:'خلفية خضراء، الشعار، MORE THAN ENGLISH، والرابط.',move:'ظهور تدريجي ثم سكون.',text:'anglomania-egypt.com',voice:'أنجلومانيا مصر… أكثر من إنجليزية.'}
+];
+const KEY='av-script-v1',$=s=>document.querySelector(s);
+let st={};try{st=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+st.who=st.who||'';st.gen=st.gen||'';st.sc=st.sc||{};
+function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
+function sc(i){return st.sc[i]||(st.sc[i]={s:'',text:SCENES[i].text,voice:SCENES[i].voice,note:''})}
+const words=t=>(t.trim().match(/\S+/g)||[]).length;
+
+/* ---- IndexedDB for audio ---- */
+let db=null;
+const idbReady=new Promise(r=>{try{const q=indexedDB.open('av-script-audio',1);q.onupgradeneeded=()=>q.result.createObjectStore('a');q.onsuccess=()=>{db=q.result;r()};q.onerror=()=>r()}catch(e){r()}});
+const aPut=(k,v)=>new Promise(r=>{if(!db)return r();const t=db.transaction('a','readwrite');v?t.objectStore('a').put(v,k):t.objectStore('a').delete(k);t.oncomplete=r;t.onerror=r});
+const aGet=k=>new Promise(r=>{if(!db)return r(null);const q=db.transaction('a').objectStore('a').get(k);q.onsuccess=()=>r(q.result||null);q.onerror=()=>r(null)});
+const audio={};
+
+/* ---- render ---- */
+const host=$('#scenes');
+SCENES.forEach((S,i)=>{
+  const s=sc(i),el=document.createElement('section');el.className='scene';el.dataset.i=i;
+  el.innerHTML=`<div class="sh"><b>المشهد ${i+1} · ${S.name}</b><span>${S.t}</span></div><div class="sb">
+  <div class="k">ما يظهر على الشاشة</div><p class="v">${S.screen}</p>
+  <div class="k">الحركة</div><p class="v">${S.move}</p>
+  <div class="k">النص المكتوب على الشاشة</div><textarea data-f="text" rows="2"></textarea>
+  <div class="k">التعليق الصوتي (حسام)</div><textarea data-f="voice" rows="3"></textarea><div class="meter"></div>
+  <div class="dec"><button type="button" class="ok" data-d="ok">موافق</button><button type="button" class="ed" data-d="ed">أعدّل</button><button type="button" class="no" data-d="no">أرفض</button></div>
+  <div class="k">تعليقك</div><textarea data-f="note" rows="2" placeholder="اختياري"></textarea>
+  <div class="rec"><button type="button" data-r="go">🎙 سجّل صوتي</button><button type="button" data-r="del" hidden>حذف التسجيل</button><small></small><audio controls hidden></audio></div>
+  </div>`;
+  host.appendChild(el);
+  el.querySelectorAll('textarea').forEach(t=>t.value=s[t.dataset.f]);
+  paint(i);
+});
+function paint(i){
+  const el=host.children[i],s=sc(i),S=SCENES[i];
+  el.dataset.s=s.s;
+  el.querySelectorAll('.dec button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.d===s.s)));
+  el.querySelector('[data-f=text]').classList.toggle('changed',s.text!==S.text);
+  const v=el.querySelector('[data-f=voice]');v.classList.toggle('changed',s.voice!==S.voice);
+  const secs=Math.round(words(s.voice)/2.2),m=el.querySelector('.meter');
+  m.textContent=`${words(s.voice)} كلمة · نحو ${secs} ثانية من ${S.d}`;m.classList.toggle('over',secs>S.d+3);
+  stats();
+}
+function stats(){
+  const c={ok:0,ed:0,no:0};Object.values(st.sc).forEach(x=>{if(c[x.s]!==undefined)c[x.s]++});
+  $('#c-ok').textContent='موافق: '+c.ok;$('#c-ed').textContent='تعديل: '+c.ed;$('#c-no').textContent='مرفوض: '+c.no;
+  $('#c-rec').textContent='تسجيلات: '+Object.keys(audio).length;
+}
+host.addEventListener('input',e=>{
+  const t=e.target;if(!t.dataset.f)return;
+  const i=+t.closest('.scene').dataset.i,s=sc(i);s[t.dataset.f]=t.value;
+  if((t.dataset.f==='text'||t.dataset.f==='voice')&&(s.text!==SCENES[i].text||s.voice!==SCENES[i].voice)&&s.s!=='no')s.s='ed';
+  save();paint(i);
+});
+host.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  const i=+b.closest('.scene').dataset.i;
+  if(b.dataset.d){const s=sc(i);s.s=(s.s===b.dataset.d)?'':b.dataset.d;save();paint(i)}
+  else if(b.dataset.r==='go')rec(i,b);
+  else if(b.dataset.r==='del'){delete audio[i];aPut('s'+i,null);showAudio(i);stats()}
+});
+$('#who').value=st.who;$('#who').addEventListener('input',e=>{st.who=e.target.value;save()});
+$('#gen').value=st.gen;$('#gen').addEventListener('input',e=>{st.gen=e.target.value;save()});
+
+/* ---- recording ---- */
+let mr=null,chunks=[],cur=-1;
+function showAudio(i){
+  const el=host.children[i],a=el.querySelector('audio'),d=el.querySelector('[data-r=del]'),sm=el.querySelector('.rec small');
+  const rec=audio[i];
+  if(a.src){URL.revokeObjectURL(a.src);a.removeAttribute('src')}
+  if(rec){a.src=URL.createObjectURL(rec.blob);a.hidden=false;d.hidden=false;sm.textContent='تم حفظ التسجيل. يمكنك الاستماع أو التسجيل من جديد.'}
+  else{a.hidden=true;d.hidden=true;sm.textContent=''}
+}
+async function rec(i,btn){
+  if(mr&&mr.state==='recording'){mr.stop();return}
+  if(!navigator.mediaDevices||!window.MediaRecorder){flash('هذا المتصفح لا يدعم التسجيل. استخدم Chrome أو Safari حديثًا.','err');return}
+  try{
+    const stream=await navigator.mediaDevices.getUserMedia({audio:true});
+    const types=['audio/webm;codecs=opus','audio/webm','audio/mp4','audio/ogg'];
+    const mt=types.find(t=>MediaRecorder.isTypeSupported(t))||'';
+    mr=new MediaRecorder(stream,mt?{mimeType:mt}:{});chunks=[];cur=i;
+    mr.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
+    mr.onstop=async()=>{
+      stream.getTracks().forEach(t=>t.stop());
+      const type=mr.mimeType||mt||'audio/webm',blob=new Blob(chunks,{type});
+      const ext=/mp4/.test(type)?'m4a':/ogg/.test(type)?'ogg':'webm';
+      audio[cur]={blob,ext};await aPut('s'+cur,{blob,ext});
+      btn.textContent='🎙 سجّل من جديد';btn.classList.remove('live');
+      showAudio(cur);stats();mr=null;
+    };
+    btn.textContent='■ إيقاف التسجيل';btn.classList.add('live');mr.start();
+  }catch(e){flash('تعذّر الوصول إلى الميكروفون. اسمح للصفحة باستخدامه ثم أعد المحاولة.','err')}
+}
+idbReady.then(async()=>{for(let i=0;i<SCENES.length;i++){const r=await aGet('s'+i);if(r){audio[i]=r;showAudio(i);host.children[i].querySelector('[data-r=go]').textContent='🎙 سجّل من جديد'}}stats()});
+
+/* ---- zip (store, no compression) ---- */
+const CT=(()=>{const t=[];for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
+const crc=u=>{let c=~0;for(let i=0;i<u.length;i++)c=CT[(c^u[i])&255]^(c>>>8);return(~c)>>>0};
+function zip(files){
+  const enc=new TextEncoder(),parts=[],cd=[];let off=0;
+  const d=new Date(),dt=((d.getHours()<<11)|(d.getMinutes()<<5)|(d.getSeconds()>>1))&0xFFFF,dd=(((d.getFullYear()-1980)<<9)|((d.getMonth()+1)<<5)|d.getDate())&0xFFFF;
+  files.forEach(f=>{
+    const nm=enc.encode(f.name),c=crc(f.data),sz=f.data.length;
+    const lh=new DataView(new ArrayBuffer(30));
+    lh.setUint32(0,0x04034b50,true);lh.setUint16(4,20,true);lh.setUint16(6,0x0800,true);lh.setUint16(8,0,true);lh.setUint16(10,dt,true);lh.setUint16(12,dd,true);lh.setUint32(14,c,true);lh.setUint32(18,sz,true);lh.setUint32(22,sz,true);lh.setUint16(26,nm.length,true);lh.setUint16(28,0,true);
+    parts.push(new Uint8Array(lh.buffer),nm,f.data);
+    const ch=new DataView(new ArrayBuffer(46));
+    ch.setUint32(0,0x02014b50,true);ch.setUint16(4,20,true);ch.setUint16(6,20,true);ch.setUint16(8,0x0800,true);ch.setUint16(10,0,true);ch.setUint16(12,dt,true);ch.setUint16(14,dd,true);ch.setUint32(16,c,true);ch.setUint32(20,sz,true);ch.setUint32(24,sz,true);ch.setUint16(28,nm.length,true);ch.setUint32(42,off,true);
+    cd.push(new Uint8Array(ch.buffer),nm);
+    off+=30+nm.length+sz;
+  });
+  const cdSize=cd.reduce((a,b)=>a+b.length,0);
+  const end=new DataView(new ArrayBuffer(22));
+  end.setUint32(0,0x06054b50,true);end.setUint16(8,files.length,true);end.setUint16(10,files.length,true);end.setUint32(12,cdSize,true);end.setUint32(16,off,true);
+  return new Blob([...parts,...cd,new Uint8Array(end.buffer)],{type:'application/zip'});
+}
+function flash(t,k){const m=$('#msg');m.textContent=t;m.className='msg '+k;m.hidden=false;m.scrollIntoView({block:'center'})}
+$('#dl').addEventListener('click',async()=>{
+  const who=(st.who||'').trim();
+  if(!who){flash('اكتب اسمك أولًا في أعلى الصفحة.','err');window.scrollTo(0,0);$('#who').focus();return}
+  const enc=new TextEncoder(),files=[];
+  const out={project:'anglomania-egypt-teacher-video',version:1,reviewer:who,exportedAt:new Date().toISOString(),general:st.gen,scenes:SCENES.map((S,i)=>{const s=sc(i);return{scene:i+1,name:S.name,time:S.t,decision:({ok:'موافق',ed:'تعديل',no:'رفض'})[s.s]||'لم يُحدَّد',onScreenText:{original:S.text,final:s.text},voice:{original:S.voice,final:s.voice},comment:s.note,audio:audio[i]?`audio/scene-${i+1}.${audio[i].ext}`:null}})};
+  files.push({name:'decisions.json',data:enc.encode(JSON.stringify(out,null,2))});
+  let txt='سيناريو فيديو أنجلومانيا مصر للمعلم\nالمراجع: '+who+'\n\n';
+  SCENES.forEach((S,i)=>{const s=sc(i);txt+=`المشهد ${i+1} · ${S.name} (${S.t})\nالقرار: ${out.scenes[i].decision}\nالنص على الشاشة: ${s.text}\nالتعليق الصوتي: ${s.voice}\n`+(s.note?'تعليق: '+s.note+'\n':'')+'\n'});
+  if(st.gen)txt+='ملاحظة عامة: '+st.gen+'\n';
+  files.push({name:'script.txt',data:enc.encode('﻿'+txt)});
+  for(let i=0;i<SCENES.length;i++)if(audio[i])files.push({name:`audio/scene-${i+1}.${audio[i].ext}`,data:new Uint8Array(await audio[i].blob.arrayBuffer())});
+  const blob=zip(files),a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);a.download='anglomania-video-review-'+new Date().toISOString().slice(0,10)+'.zip';
+  document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+  flash('تم تنزيل الملف المضغوط. أرسله الآن إلى الأستاذ عرفات.','ok');
+});
+</script>
+</body>
+</html>
