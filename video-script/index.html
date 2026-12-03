@@ -51,7 +51,7 @@ footer{text-align:center;color:var(--mut);font-size:.85rem;margin:26px 0 6px;let
 <body>
 <header><div class="wrap"><img src="/logo-t.png" alt="Anglomania"><h1>تسجيل صوت مستر حسام</h1></div></header>
 <main class="wrap">
-  <p class="how">اضغط الدائرة الحمراء واقرأ الجملة، ثم اضغطها مرة ثانية لتتوقف. يمكنك تعديل أي كلمة داخل الجملة.</p>
+  <p class="how">اضغط الدائرة الحمراء واقرأ الجملة، ثم اضغطها مرة ثانية لتتوقف. انتظر ثانية بعد آخر كلمة قبل أن تضغط للإيقاف. يمكنك تعديل أي كلمة داخل الجملة.</p>
   <div id="list"></div>
   <div id="msg" class="msg" hidden></div>
   <footer>ANGLOMANIA © 2026</footer>
@@ -102,7 +102,7 @@ const fmt=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(
 const stopRec=()=>{if(mr&&mr.state==='recording')mr.stop()};
 function flash(t,k){const m=$('#msg');m.textContent=t;m.className='msg '+k;m.hidden=false;m.scrollIntoView({block:'center'})}
 async function toggle(i){
-  if(mr&&mr.state==='recording'){const same=cur===i;stopRec();if(same)return;await new Promise(r=>setTimeout(r,250))}
+  if(mr&&mr.state==='recording'){const same=cur===i;if(same){const c0=list.children[i];c0.querySelector('.msgs').textContent='جارٍ الإنهاء…';setTimeout(stopRec,800);return}stopRec();await new Promise(r=>setTimeout(r,250))}
   if(!navigator.mediaDevices||!window.MediaRecorder){flash('هذا المتصفح لا يدعم التسجيل. استخدم Chrome أو Safari حديثًا.','err');return}
   let stream;try{stream=await navigator.mediaDevices.getUserMedia({audio:true})}catch(e){flash('اسمح للصفحة باستخدام الميكروفون ثم أعد المحاولة.','err');return}
   const mt=['audio/webm;codecs=opus','audio/webm','audio/mp4','audio/ogg'].find(t=>MediaRecorder.isTypeSupported(t))||'';
