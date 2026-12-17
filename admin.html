@@ -103,11 +103,11 @@ async function connect(){if(!cfg.tok){connected=false;render();return}
  try{$('#state').textContent='جارٍ الاتصال…';const rp=await api(cfg.repo,'');if(rp.permissions&&!rp.permissions.push)throw new Error('المفتاح بلا صلاحية كتابة على '+cfg.repo);D=await readCatalog();ORIG={};D.files.forEach(f=>ORIG[f.id]=clone(f));ORIG.__wa=D.waNumber||'';UP={};DEL=[];connected=true;$('#state').textContent='متصل ✓ '+cfg.repo}
  catch(e){connected=false;D=null;$('#state').textContent='غير متصل';toast('تعذّر الاتصال: '+e.message,1)}render()}
 /* state */
-const key=f=>JSON.stringify([f.ar,f.en,f.tier,f.tier==='paid'?f.price:0,[...f.place].sort()]);
+const key=f=>JSON.stringify([f.ar,f.en,f.tier,f.tier==='paid'?f.price:0,f.tier==='paid'?(f.salla||''):'',[...f.place].sort()]);
 const isDirty=f=>!ORIG[f.id]||key(ORIG[f.id])!==key(f)||UP[f.id]!==undefined;
 function changes(){if(!D)return{n:0};const ch=D.files.filter(isDirty);const wa=(ORIG.__wa??'')!==(D.waNumber||'');return{ch,del:DEL,wa,n:ch.length+DEL.length+(wa?1:0)}}
 function upd(){const c=changes();const b=$('#nbadge');b.style.display=c.n?'':'none';b.textContent=N(c.n);$('#bpub').disabled=!c.n||busy||!connected;document.querySelectorAll('.card').forEach(e=>{const f=D.files.find(x=>x.id===e.dataset.id);if(f)e.classList.toggle('dirty',isDirty(f))})}
-function problems(f){const p=[];if(f.tier==='pending')p.push('غير مصنّف: اختر مجاني أو مدفوع');if(!f.place.length)p.push('لم يُوضع في أي قسم');return p}
+function problems(f){const p=[];if(f.tier==='pending')p.push('غير مصنّف: اختر مجاني أو مدفوع');if(!f.place.length)p.push('لم يُوضع في أي قسم');if(f.salla&&!/^https:\/\/\S+$/.test(f.salla))p.push('رابط سلة يجب أن يبدأ بـ https://');return p}
 /* render */
 function render(){const m=$('#main');
  if(!connected||!D){m.innerHTML=`<div class="panel" style="text-align:center;margin-top:30px"><h2 style="color:var(--em2)">أهلاً بك 👋</h2><p style="font-weight:700;color:var(--muted);margin:6px 0 12px">اربط اللوحة بمستودع الموقع عبر مفتاح GitHub لتبدأ.</p><button class="btn" id="b0">⚙ فتح الإعدادات</button></div>`;$('#b0').onclick=openSet;upd();return}
@@ -123,13 +123,14 @@ function list(){const q=view.q.trim().toLowerCase();const fs=D.files.filter(f=>(
  document.querySelectorAll('.card').forEach(bind)}
 function card(f,i){const pr=problems(f);return `<div class="card ${f.tier} ${pr.length?'bad':''}" data-id="${esc(f.id)}"><div class="row t"><span class="num">${N(i+1)}</span><input data-k="ar" value="${esc(f.ar)}" aria-label="العنوان العربي"><input class="en" data-k="en" value="${esc(f.en)}" aria-label="English title"></div>
  <div class="row" style="margin-top:8px"><div class="sw"><button class="f ${f.tier==='free'?'on':''}" data-tier="free">✨ مجاني</button><button class="p ${f.tier==='paid'?'on':''}" data-tier="paid">💎 مدفوع</button></div>
- ${f.tier==='paid'?`<div class="price"><input type="number" inputmode="numeric" min="1" max="9999" data-price value="${f.price||''}" placeholder="—"> ريال <small style="font-weight:600;color:var(--mu,#667)">${f.price>0?'':'· السعر يُتفق عليه عبر واتساب'}</small></div>`:''}
+ ${f.tier==='paid'?`<div class="price"><input type="number" inputmode="numeric" min="1" max="9999" data-price value="${f.price||''}" placeholder="—"> ريال <small style="font-weight:600;color:var(--mu,#667)">${f.price>0?'':'· السعر يُتفق عليه عبر واتساب'}</small></div><input class="en" data-salla dir="ltr" value="${esc(f.salla||'')}" placeholder="رابط المنتج في سلة (اختياري)" aria-label="رابط سلة" style="min-width:230px">`:''}
  <span class="meta">${N(f.pages)} صفحة · ${f.mb?N(f.mb)+' MB':''} ${UP[f.id]?'· <b style="color:var(--em)">ملف جديد بانتظار النشر</b>':''} ${pr.length?'· <b style="color:var(--red)">'+pr.join('، ')+'</b>':''}</span><span class="sp"></span>
  <button class="mini" data-rep>🔄 استبدال الملف</button><button class="mini r" data-del>🗑 حذف</button></div>
  <details ${!f.place.length?'open':''}><summary>الأقسام (${N(f.place.length)})</summary><div class="pl">${STAGES.map(s=>`<div><b>${s[1]}</b>${s[2].map(c=>{const k=s[0]+':'+c[0];return `<button data-pl="${k}" class="${f.place.includes(k)?'on':''}">${c[1]}</button>`}).join('')}</div>`).join('')}</div></details></div>`}
 function bind(el){const f=D.files.find(x=>x.id===el.dataset.id);if(!f)return;
  el.querySelectorAll('[data-k]').forEach(i=>i.oninput=()=>{f[i.dataset.k]=i.value;upd()});
  el.querySelectorAll('[data-tier]').forEach(b=>b.onclick=()=>{f.tier=b.dataset.tier;if(f.tier==='free')f.price=0;rebind(el,f)});
+ const sl=el.querySelector('[data-salla]');if(sl)sl.oninput=()=>{f.salla=sl.value.trim();el.className=el.className.replace(/ ?bad/,'');if(problems(f).length)el.classList.add('bad');upd()};
  const p=el.querySelector('[data-price]');if(p)p.oninput=()=>{f.price=Math.max(0,Math.min(9999,parseInt(p.value)||0));p.nextElementSibling&&(p.nextElementSibling.textContent=f.price>0?'':'· السعر يُتفق عليه عبر واتساب');el.className=el.className.replace(/ ?bad/,'');if(problems(f).length)el.classList.add('bad');upd()};
  el.querySelectorAll('[data-pl]').forEach(b=>b.onclick=()=>{const k=b.dataset.pl;f.place=f.place.includes(k)?f.place.filter(x=>x!==k):[...f.place,k];b.classList.toggle('on');el.querySelector('summary').textContent='الأقسام ('+N(f.place.length)+')';el.classList.toggle('bad',problems(f).length>0);upd()});
  el.querySelector('[data-del]').onclick=()=>{if(!confirm('حذف «'+f.ar+'» من المنصة؟ سيُحذف ملفه عند النشر.'))return;D.files=D.files.filter(x=>x!==f);if(ORIG[f.id])DEL.push(ORIG[f.id]);delete UP[f.id];list();upd()};
@@ -153,7 +154,7 @@ $('#p_go').onclick=async()=>{if(busy)return;busy=true;$('#p_go').disabled=true;c
    if(f.tier==='free'){pub.push({path:'pdf/'+f.id+'.pdf',bytes:full});if(o&&o.tier!=='free'){pub.push({path:'pdf/samples/'+f.id+'.pdf',del:1});prv.push({path:'paid/'+f.id+'.pdf',del:1})}}
    else{log('تجهيز عيّنة '+f.id);prv.push({path:'paid/'+f.id+'.pdf',bytes:full});pub.push({path:'pdf/samples/'+f.id+'.pdf',bytes:await sample(full,6)});if(o&&o.tier==='free')pub.push({path:'pdf/'+f.id+'.pdf',del:1})}}
   for(const o of DEL){if(o.tier==='free')pub.push({path:'pdf/'+o.id+'.pdf',del:1});else{pub.push({path:'pdf/samples/'+o.id+'.pdf',del:1});prv.push({path:'paid/'+o.id+'.pdf',del:1})}}
-  D.files.forEach(f=>{f.ar=f.ar.trim();f.en=f.en.trim();if(f.tier==='free')f.price=0});
+  D.files.forEach(f=>{f.ar=f.ar.trim();f.en=f.en.trim();if(f.tier==='free')f.price=0;if(f.tier!=='paid'||!f.salla||!String(f.salla).trim())delete f.salla;else f.salla=String(f.salla).trim()});
   pub.push({path:'catalog.json',bytes:u8text(JSON.stringify(D,null,1))});
   if(prv.length)await commit(cfg.priv,prv,'Anglomania admin: paid files',log);
   await commit(cfg.repo,pub,'Anglomania admin: update catalog',log);
