@@ -110,10 +110,10 @@
       }).join('');
     $('#sbody').onclick = async function (e) {
       var b = e.target.closest('button'); if (!b) return; var card = b.closest('[data-slot]');
-      if (b.dataset.at) { var v = $('[data-sel]', card).value; if (!v) { toast('اختر الملف أولاً.', true); return; } var r = await api('/api/admin/rf/store/slot', { method: 'POST', body: { code: b.dataset.at, file_id: v } }); toast(r.ok ? 'تم الربط ✔' : (r.error || 'تعذّر.'), !r.ok); rvw(); }
+      if (b.dataset.at) { var v = card.querySelector('[data-sel]').value; if (!v) { toast('اختر الملف أولاً.', true); return; } var r = await api('/api/admin/rf/store/slot', { method: 'POST', body: { code: b.dataset.at, file_id: v } }); toast(r.ok ? 'تم الربط ✔' : (r.error || 'تعذّر.'), !r.ok); rvw(); }
       else if (b.dataset.un) { var r2 = await api('/api/admin/rf/store/slot', { method: 'POST', body: { code: b.dataset.un, file_id: null } }); toast(r2.ok ? 'تم فك الربط' : (r2.error || 'تعذّر.'), !r2.ok); rvw(); }
       else if (b.dataset.sv2) {
-        var pr = latin($('[data-pr]', card).value).replace(/\D/g, ''), sl = $('[data-sl]', card).value.trim();
+        var pr = latin(card.querySelector('[data-pr]').value).replace(/\D/g, ''), sl = card.querySelector('[data-sl]').value.trim();
         b.disabled = true;
         var a = await api('/api/admin/rf/file/price', { method: 'POST', body: { file_id: b.dataset.fid, price: pr === '' ? null : Number(pr) } });
         var c = a.ok ? await api('/api/admin/rf/store/slot', { method: 'POST', body: { code: b.dataset.sv2, salla_url: sl || null } }) : a;
