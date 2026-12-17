@@ -17,7 +17,7 @@
 
   function seg() {
     var items = [['pend', 'طلبات بانتظار الدفع'], ['sl', 'أحداث سلة']];
-    if (owner()) items.push(['cat', 'الكتالوج والباقات'], ['cpn', 'أكواد الخصم'], ['set', 'إعدادات الدفع']);
+    if (owner()) items.push(['rv', 'مراجعات كبسولة'], ['cat', 'الكتالوج والباقات'], ['cpn', 'أكواد الخصم'], ['set', 'إعدادات الدفع']);
     return '<div class="s-seg" id="sseg" role="group">' + items.map(function (x) { return '<button class="chipb" type="button" data-s="' + x[0] + '" aria-pressed="' + (S.sec === x[0]) + '">' + x[1] + '</button>'; }).join('') + '</div><div id="sbody"></div>';
   }
   async function view() {
@@ -26,6 +26,7 @@
     $('#sbody').innerHTML = '<p class="empty">جارٍ التحميل…</p>';
     if (S.sec === 'pend') return pend();
     if (S.sec === 'sl') return sla();
+    if (S.sec === 'rv') return rvw();
     if (S.sec === 'cat') return cat();
     if (S.sec === 'cpn') return cpn();
     return sett();
@@ -91,6 +92,33 @@
       var b = ev.target.closest('[data-rt]'); if (!b) return; b.disabled = true;
       var r = await api('/api/admin/rf/store/salla/retry', { method: 'POST', body: { id: Number(b.dataset.rt) } });
       toast(r.ok ? 'تم التسليم ✔' : (r.reason || r.error || 'ما زال معلّقاً.'), !r.ok); sla();
+    };
+  }
+
+  /* ---------- Kapsulat review slots (12 grades x 2 terms) ---------- */
+  async function rvw() {
+    var j = await api('/api/admin/rf/store/slots');
+    if (!j.ok) { $('#sbody').innerHTML = '<p class="empty">' + esc(j.error || 'تعذّر التحميل.') + '</p>'; return; }
+    var ready = j.slots.filter(function (x) { return x.ready; }).length;
+    var opts = '<option value="">— اختر ملفاً مرفوعاً —</option>' + j.files.map(function (f) { return '<option value="' + f.id + '">' + esc(f.title) + '</option>'; }).join('');
+    $('#sbody').innerHTML = '<div class="card"><b>جاهز للبيع: ' + ar(ready) + ' من ' + ar(j.slots.length) + '</b><p class="meta">لكل صف وفصل خانة ثابتة. ارفع ملف المراجعة من «ملفات» (نوع مدفوع)، ثم اربطه بخانته هنا وحدد السعر ورابط سلة.</p></div>' +
+      j.slots.map(function (x) {
+        var st = x.ready ? '<span class="tag">جاهز</span>' : x.file_id ? '<span class="tag w">ينقصه سعر</span>' : '<span class="tag n">بلا ملف</span>';
+        return '<div class="card" data-slot="' + esc(x.code) + '"><div class="s-row"><div><b>' + esc(x.title_ar) + '</b><div class="meta ltr">' + esc(x.code) + ' · ' + esc(x.book) + '</div></div>' + st + '</div>' +
+          '<div class="s-in">' + (x.file_id ? '<span class="meta">الملف مربوط ✓</span><button class="btn o s" type="button" data-un="' + esc(x.code) + '">فك الربط</button>' : '<select class="fld" data-sel>' + opts + '</select><button class="btn s" type="button" data-at="' + esc(x.code) + '">ربط</button>') + '</div>' +
+          (x.file_id ? '<div class="s-in"><input class="fld ltr" data-pr placeholder="السعر ر.س" inputmode="numeric" value="' + (x.price == null ? '' : x.price) + '"><input class="fld ltr" data-sl placeholder="رابط سلة https://" value="' + esc(x.salla_url || '') + '"><button class="btn s" type="button" data-sv2="' + esc(x.code) + '" data-fid="' + x.file_id + '">حفظ</button></div>' : '') + '</div>';
+      }).join('');
+    $('#sbody').onclick = async function (e) {
+      var b = e.target.closest('button'); if (!b) return; var card = b.closest('[data-slot]');
+      if (b.dataset.at) { var v = $('[data-sel]', card).value; if (!v) { toast('اختر الملف أولاً.', true); return; } var r = await api('/api/admin/rf/store/slot', { method: 'POST', body: { code: b.dataset.at, file_id: v } }); toast(r.ok ? 'تم الربط ✔' : (r.error || 'تعذّر.'), !r.ok); rvw(); }
+      else if (b.dataset.un) { var r2 = await api('/api/admin/rf/store/slot', { method: 'POST', body: { code: b.dataset.un, file_id: null } }); toast(r2.ok ? 'تم فك الربط' : (r2.error || 'تعذّر.'), !r2.ok); rvw(); }
+      else if (b.dataset.sv2) {
+        var pr = latin($('[data-pr]', card).value).replace(/\D/g, ''), sl = $('[data-sl]', card).value.trim();
+        b.disabled = true;
+        var a = await api('/api/admin/rf/file/price', { method: 'POST', body: { file_id: b.dataset.fid, price: pr === '' ? null : Number(pr) } });
+        var c = a.ok ? await api('/api/admin/rf/store/slot', { method: 'POST', body: { code: b.dataset.sv2, salla_url: sl || null } }) : a;
+        b.disabled = false; toast(c.ok ? 'تم الحفظ ✔' : (c.error || 'تعذّر.'), !c.ok); if (c.ok) rvw();
+      }
     };
   }
 

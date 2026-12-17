@@ -90,7 +90,7 @@ async function rolStaffLogin(req, env, b) {
 }
 
 // ---------- allow-list (staff) ----------
-const ROL_GET = new Set(['files', 'teachers', 'orders', 'prices', 'whoami', 'followups', 'expiring', 'store/catalog', 'store/salla', 'store/reply', 'store/pending'].map((s) => '/api/admin/rf/' + s));
+const ROL_GET = new Set(['files', 'teachers', 'orders', 'prices', 'whoami', 'followups', 'expiring', 'store/catalog', 'store/salla', 'store/slots', 'store/reply', 'store/pending'].map((s) => '/api/admin/rf/' + s));
 const ROL_POST = new Set(['grant', 'sale', 'extend', 'order/status', 'order/link', 'order/create', 'store/confirm', 'store/salla/retry'].map((s) => '/api/admin/rf/' + s));
 const ROL_GET_RE = [/^\/api\/admin\/rf\/room\/[A-Za-z0-9_-]{1,40}$/, /^\/api\/admin\/rf\/order\/[A-Za-z0-9_-]{1,40}$/];
 function rolStaffMay(method, path) {
