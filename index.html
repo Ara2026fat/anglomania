@@ -2768,6 +2768,7 @@ ANG.config.content = {
     var soon = ar ? 'قريباً' : 'Soon';
     var chip = function (icon, tone, label) { return '<span class="qi soon" role="link" aria-disabled="true">' + tile(icon, tone) + '<b>' + label + '</b><span class="sub gold">' + soon + '</span></span>'; };
     items.push('<a class="qi" href="#/foundation">' + tile(A.icon('stageElementary'), 'coral') + '<b>' + (ar ? 'ركن التأسيس' : 'Foundation Corner') + '</b></a>');
+    items.push('<a class="qi" href="store.html">' + tile(A.icon('lessons'), 'gold') + '<b>' + (ar ? 'المتجر' : 'Store') + '</b></a>');
     items.push('<a class="qi" href="#/reviews">' + tile(A.icon('lessons'), 'gold') + '<b>' + (ar ? 'مراجعات كبسولة' : 'Kapsulat Reviews') + '</b></a>');
     items.push(chip(A.icon('globe'), 'blue', ar ? 'ركن الكتب الأجنبية' : 'Foreign Books'));
     if (r && (r.name === 'home' || r.name === 'teachers')) items.push(chip(A.icon('stageSecondary'), 'violet', ar ? 'ركن كورسات المعلم' : 'Teacher Courses'));
