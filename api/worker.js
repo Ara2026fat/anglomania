@@ -284,9 +284,21 @@ async function adminLogin(req, env) {
   if (!env.ADMIN_PIN || !safeEq(pin, String(env.ADMIN_PIN))) return fail(req, 'كلمة المرور غير صحيحة.', 401);
   // Optional 2-step verification: active only when the secret ADMIN_TOTP (base32) is set.
   if (env.ADMIN_TOTP) {
-    const code = String((b && b.code) || '').replace(/\D/g, '');
-    if (!code) return reply(req, { ok: false, need_code: true, error: 'أدخل رمز التحقق من تطبيق المصادقة.' }, 401);
-    if (!(await totpOk(String(env.ADMIN_TOTP), code))) return reply(req, { ok: false, need_code: true, error: 'رمز التحقق غير صحيح أو منتهي.' }, 401);
+    const raw = String((b && b.code) || '').trim();
+    if (!raw) return reply(req, { ok: false, need_code: true, error: 'أدخل رمز التحقق من تطبيق المصادقة.' }, 401);
+    // Optional second password (secret ADMIN_WORK_PIN, >= 12 chars) accepted instead of the app code, e.g. when the phone is unavailable.
+    // Not a 6-8 digit code; has its own stricter attempt limit (5 per 15 min per IP); every use is written to the audit log.
+    const wp = env.ADMIN_WORK_PIN ? String(env.ADMIN_WORK_PIN) : '';
+    let okSecond = false;
+    if (wp.length >= 12 && !/^\d{6,8}$/.test(raw)) {
+      if (!(await rate(env, 'admw:' + ip(req), 5, 900))) return fail(req, 'محاولات كثيرة، انتظر ١٥ دقيقة.', 429);
+      okSecond = safeEq(raw, wp);
+      if (okSecond) await audit(env, 'login-second-password', null);
+    }
+    if (!okSecond) {
+      const code = raw.replace(/\D/g, '');
+      if (!code || !(await totpOk(String(env.ADMIN_TOTP), code))) return reply(req, { ok: false, need_code: true, error: 'رمز التحقق غير صحيح أو منتهي.' }, 401);
+    }
   }
   const token = randToken();
   await env.DB.prepare('DELETE FROM admin_sessions WHERE expires_at < ?1').bind(now()).run();
