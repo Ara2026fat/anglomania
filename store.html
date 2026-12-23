@@ -37,6 +37,7 @@ h2.st{margin:0;padding:20px 16px 8px;font-size:20px;color:var(--g)}
 .cv{width:100%;aspect-ratio:3/4;border-radius:10px 16px 16px 10px;border-right:8px solid var(--gold);box-shadow:inset -3px 0 0 rgba(255,255,255,.12),6px 10px 18px rgba(0,0,0,.25);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:#fff;transition:transform .25s}
 .cv:hover{transform:translateY(-6px) rotate(-1deg)}
 .cv .n{font-size:64px;font-weight:700;line-height:1}.cv .t{font-size:15px;text-align:center;padding:0 6px}.cv .e{font-size:11px;letter-spacing:.14em;opacity:.85;font-family:system-ui,sans-serif}
+.cv.soon{position:relative}.cv.soon img{width:64%;max-height:46%;object-fit:contain;filter:drop-shadow(0 6px 8px rgba(0,0,0,.3))}.cv.soon .sb{position:absolute;top:10px;left:10px;background:var(--gold);color:#17302A;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px}.cv.soon .t{font-size:14px;line-height:1.35}.cv.soon .t small{display:block;opacity:.85;font-size:12px}
 .pr{font-size:17px;font-weight:700;color:var(--g)}
 .buy{width:100%;border:0;color:#fff;font-weight:700;font-size:16px;min-height:46px;border-radius:14px}
 .buy[disabled]{background:#B9B59C!important;cursor:default}
@@ -101,7 +102,7 @@ function draw(){
   $('#trm').innerHTML=[1,2].map(t=>`<button data-t="${t}" class="${t===term?'on':''}">الفصل ${t===1?'الأول':'الثاني'}</button>`).join('');
   const gs=stage==='p'?[1,2,3,4,5,6]:stage==='m'?[7,8,9]:[10,11,12];
   $('#grid').innerHTML=gs.map(g=>{const code=`${ser}-G${String(g).padStart(2,'0')}-T${term}`,f=CAT[code],u=f&&f.ready?safe(f.salla):'';
-    return `<div class="card"><div class="cv" style="background:linear-gradient(135deg,${s.c},${s.c}CC)"><div class="n">${ar(g<=6?g:g<=9?g-6:g-9)}</div><div class="t">${esc(gname(g))}</div><div class="e">${s.en}</div></div>`+
+    return `<div class="card"><div class="cv${u?'':' soon'}" style="background:linear-gradient(135deg,${s.c},${s.c}CC)">${u?`<div class="n">${ar(g<=6?g:g<=9?g-6:g-9)}</div><div class="t">${esc(gname(g))}</div><div class="e">${s.en}</div>`:`<span class="sb">قريبًا</span><img src="img/${s.img}.webp" alt=""><div class="t">${esc(s.n)}<small>${esc(gname(g))} · الفصل ${term===1?'الأول':'الثاني'}</small></div>`}</div>`+
     `<div class="pr">${u?(f.price!=null?ar(f.price)+' ر.س':''):(err?'—':'قريبًا')}</div>`+
     (u?`<a class="buy" href="${esc(u)}" target="_blank" rel="noopener noreferrer" style="background:${s.c};display:block;text-align:center;text-decoration:none">اشترِ الملف</a>`:`<button class="buy" disabled style="background:${s.c}">قريبًا</button>`)+`</div>`}).join('');
   if(err){$('#emp').hidden=false;$('#emp').textContent='تعذّر تحميل الملفات الآن، حدّث الصفحة.'}
